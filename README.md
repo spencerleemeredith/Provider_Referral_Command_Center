@@ -34,7 +34,7 @@
 
 | Executive Dashboard | Provider Analysis | Clinical Insights |
 |:-------------------:|:-----------------:|:-----------------:|
-| <img src="report_exports/Executive_Dashboard.png" width="350"/> | <img src="report_exports/Provider_Analysis.png" width="350"/> | <img src="report_exports/Clinical_&_Target_Insights.png" width="350"/> |
+| <img src="report_exports/Executive_Dashboard.jpg" width="350"/> | <img src="report_exports/Provider_Analysis.jpg" width="350"/> | <img src="report_exports/Clinical_&_Target_Insights.jpg" width="350"/> |
 
 </div>
 
