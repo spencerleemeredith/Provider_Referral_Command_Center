@@ -1,0 +1,23 @@
+# Power BI Desktop caches / backups
+*.pbix.local
+*.pbix.lock
+*.AutoRecovery
+~$*.pbix
+
+# PBIP local settings & cache (Power BI default)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Local exports and temp folders
+exports/
+powerbi/exports/
+temp/
+backup/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

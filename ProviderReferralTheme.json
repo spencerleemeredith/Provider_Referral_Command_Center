@@ -1,0 +1,88 @@
+{
+  "name": "Provider Referral Theme",
+  "visualStyles": {
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 24
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": true,
+            "fontSize": 14,
+            "fontFamily": "Segoe UI",
+            "fontWeight": "bold",
+            "color": {
+              "solid": {
+                "color": "#333333"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 14,
+            "fontFamily": "Segoe UI",
+            "fontWeight": "bold",
+            "color": {
+              "solid": {
+                "color": "#333333"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D6EAF8"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": false,
+            "color": {
+              "solid": {
+                "color": "#CCCCCC"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontSize": 12,
+            "fontFamily": "Segoe UI",
+            "fontWeight": "bold",
+            "alignment": "Center",
+            "fontColor": {
+              "solid": {
+                "color": "#333333"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Segoe UI",
+            "fontColor": {
+              "solid": {
+                "color": "#000000"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

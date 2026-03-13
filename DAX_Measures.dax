@@ -1,0 +1,119 @@
+-- DAX Measures for Provider Referral Analytics Dashboard
+-- Copy these measures into Power BI Desktop (Modeling > New Measure)
+
+-- ============================================
+-- PAGE 1: EXECUTIVE DASHBOARD - KPI CARDS
+-- ============================================
+
+-- Total Referrals
+Total Referrals = 
+COUNT(Referrals[Referral_Date])
+
+-- Active Providers
+Active Providers = 
+DISTINCTCOUNT(Referrals[Provider_ID])
+
+-- Average Referrals per Provider
+Avg Referrals per Provider = 
+DIVIDE(
+    [Total Referrals],
+    [Active Providers],
+    0
+)
+
+-- ============================================
+-- PAGE 1: TIME INTELLIGENCE MEASURES
+-- ============================================
+
+-- Month over Month Change %
+MoM_Change = 
+VAR CurrentMonth = [Total Referrals]
+VAR PreviousMonth = 
+    CALCULATE(
+        [Total Referrals],
+        DATEADD('Date'[Date], -1, MONTH)
+    )
+RETURN 
+    DIVIDE(CurrentMonth - PreviousMonth, PreviousMonth, 0)
+
+-- Year to Date Referrals
+YTD_Referrals = 
+TOTALYTD(
+    [Total Referrals],
+    'Date'[Date]
+)
+
+-- ============================================
+-- PAGE 2: PROVIDER ANALYSIS MEASURES
+-- ============================================
+
+-- Referrals per Provider (detailed)
+Referrals_per_Provider = 
+DIVIDE(
+    COUNT(Referrals[Referral_Date]),
+    DISTINCTCOUNT(Referrals[Provider_ID]),
+    0
+)
+
+-- Top Provider Referral Count
+Top Provider Referrals = 
+MAXX(
+    ALLSELECTED(Referrals[Provider_Name]),
+    CALCULATE([Total Referrals])
+)
+
+-- Provider Rank
+Provider Rank = 
+RANKX(
+    ALLSELECTED(Referrals[Provider_Name]),
+    [Total Referrals],
+    ,
+    DESC,
+    Dense
+)
+
+-- ============================================
+-- PAGE 3: CLINICAL INSIGHTS MEASURES
+-- ============================================
+
+-- Referrals by Diagnosis Category
+Referrals_by_Category = 
+CALCULATE(
+    [Total Referrals],
+    USERELATIONSHIP(Referrals[ICD10_Code], ICD10_Reference[ICD10_Code])
+)
+
+-- Top Diagnosis Count
+Top_Diagnosis_Count = 
+MAXX(
+    ALLSELECTED(ICD10_Reference[Description]),
+    CALCULATE([Total Referrals])
+)
+
+-- ============================================
+-- TARGET TRACKING MEASURES
+-- ============================================
+
+-- Target Achievement %
+Target Achievement % = 
+DIVIDE(
+    [Total Referrals],
+    SUM(Monthly_Targets[Target_Referrals]),
+    0
+)
+
+-- Variance to Target
+Variance to Target = 
+[Total Referrals] - SUM(Monthly_Targets[Target_Referrals])
+
+-- ============================================
+-- CALCULATED COLUMNS (Add to Referrals Table)
+-- ============================================
+
+-- Month-Year for trend analysis
+Month-Year = 
+FORMAT(Referrals[Referral_Date], "MMM-YYYY")
+
+-- Year-Month sort column
+YearMonthSort = 
+YEAR(Referrals[Referral_Date]) * 100 + MONTH(Referrals[Referral_Date])
